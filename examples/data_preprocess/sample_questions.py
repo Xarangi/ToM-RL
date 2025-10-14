@@ -75,8 +75,7 @@ def call_llm_for_thinking(questions: List[Dict[Any, Any]], api_key: str = None, 
     Call LLM for each question and add thinking_response to extra_info
     """
     client = OpenAI(
-        #api_key = os.get_env("OPENAI_API_KEY")
-        api_key="AIzaSyAPHcI3pgzH9EsljlhCdRTuZZqDuCgmEF0",
+        api_key = os.get_env("OPENAI_API_KEY")
         base_url="https://generativelanguage.googleapis.com/v1beta/"
     )
     
