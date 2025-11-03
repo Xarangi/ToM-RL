@@ -163,13 +163,13 @@ def start_task_reason(llm, story, question, tom_type, label, choices, persp=True
     '''
     answer= llm.get_output(messages = [{"role": "system", "content": f"{sys_prompt}"}, {"role": "user", "content": f"{prompt}"}], temperature = 0.6)
     if not answer:
-        return "error"
+        return "error","error"
     answer_pattern = r'<answer>(.*?)</answer>'
     matches = list(re.finditer(answer_pattern, answer, re.DOTALL))
     
     if not matches:
         print("[Error] No valid answer tags found")
-        return "error"
+        return "error", "error"
         
     final_answer = matches[-1].group(1).strip()
     return final_answer, answer

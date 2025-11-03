@@ -104,7 +104,7 @@ def start_task_reason(llm,story, question, choices,note, persp=True):
     
     if not matches:
         print("[Error] No valid answer tags found")
-        return "error"
+        return "error","error"
         
     final_answer = matches[-1].group(1).strip()
     return final_answer, answer

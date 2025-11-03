@@ -96,7 +96,7 @@ def start_task_reason(llm, story, question, persp=True):
     
     response = llm.get_output(messages=[{"role": "system", "content": sys_prompt}, {"role": "user", "content": prompt}], temperature=0.6)
     if not response:
-        return "error"
+        return "error", "error"
     answer_pattern = r'<answer>(.*?)</answer>'
     matches = list(re.finditer(answer_pattern, response, re.DOTALL))
     
